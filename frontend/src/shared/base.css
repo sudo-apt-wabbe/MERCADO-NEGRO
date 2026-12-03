@@ -1,0 +1,1009 @@
+/* Estilos usados pela loja E pelo painel do administrador.
+   Todas as cores vêm das variáveis abaixo: é assim que o tema
+   claro/escuro funciona. Para mudar uma cor, mude só a variável. */
+
+/* ===== Tema claro (padrão) ===== */
+:root {
+  color-scheme: light;
+
+  --fundo: #f0f0ee;
+  --superficie: #ffffff;
+  --superficie-2: #f6f6f4;
+  --superficie-3: #e9e9e6;
+  --texto: #171717;
+  --texto-2: #4d4d4b;
+  --texto-3: #8a8a87;
+  --borda: #e0e0dc;
+  --borda-forte: #c9c9c5;
+
+  /* Botão principal (preto no claro, quase branco no escuro) */
+  --botao: #171717;
+  --botao-texto: #ffffff;
+  --botao-hover: #333333;
+
+  /* Única cor "de marca": um amarelo mais fechado, usado com moderação */
+  --destaque: #e3b505;
+  --destaque-hover: #cfa404;
+  --destaque-texto: #111111;
+
+  /* Cabeçalho e rodapé são sempre escuros */
+  --escuro: #111111;
+  --escuro-2: #1a1a1a;
+  --escuro-borda: #2a2a2a;
+  --escuro-texto: #ededeb;
+  --escuro-texto-2: #9c9c99;
+
+  --sucesso: #2d7d4f;
+  --sucesso-fundo: #e7f2eb;
+  --perigo: #b9382b;
+  --perigo-fundo: #f7e8e6;
+  --aviso: #a86c12;
+  --aviso-fundo: #f6eedf;
+
+  --raio: 8px;
+
+  /* Profundidade: sombras suaves em camadas (perto + longe) */
+  --sombra-1: 0 1px 2px rgba(15, 15, 15, 0.05), 0 2px 8px rgba(15, 15, 15, 0.04);
+  --sombra-2: 0 1px 2px rgba(15, 15, 15, 0.04), 0 6px 16px rgba(15, 15, 15, 0.07),
+    0 16px 32px rgba(15, 15, 15, 0.05);
+  --sombra-3: 0 2px 4px rgba(15, 15, 15, 0.05), 0 12px 24px rgba(15, 15, 15, 0.09),
+    0 28px 56px rgba(15, 15, 15, 0.1);
+
+  /* Brilho amarelo bem fraco na borda (hover dos cards) */
+  --brilho: rgba(227, 181, 5, 0.45);
+
+  /* Vidro (glassmorphism): fundo translúcido + desfoque */
+  --vidro: rgba(255, 255, 255, 0.8);
+  --vidro-borda: rgba(255, 255, 255, 0.7);
+  --vidro-escuro: rgba(14, 14, 14, 0.74);
+
+  /* Gradientes sutis que dão "volume" aos botões */
+  --botao-gradiente: linear-gradient(180deg, #2e2e2e 0%, #141414 100%);
+  --destaque-gradiente: linear-gradient(180deg, #f3c827 0%, #d9a904 100%);
+
+  /* Curvas de mola (as mesmas do src/shared/animacoes.js) */
+  --mola: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017,
+    1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%,
+    1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  --mola-suave: linear(0, 0.06 3.1%, 0.226 6.8%, 0.692 14.5%, 0.894 19.2%, 1.009 23.9%,
+    1.044 27.6%, 1.054 31.5%, 1.045 36.8%, 1.009 47.8%, 0.998 58.4%, 1);
+
+  /* Liquid Glass (tema claro): vidro claro com texto escuro */
+  --vg-fundo: rgba(255, 255, 255, 0.52);
+  --vg-fundo-claro: rgba(255, 255, 255, 0.22);
+  --vg-preenchimento: rgba(0, 0, 0, 0.05);
+  --vg-preenchimento-forte: rgba(0, 0, 0, 0.09);
+  --vg-borda: rgba(255, 255, 255, 0.6);
+  --vg-luz-topo: rgba(255, 255, 255, 0.95);
+  --vg-luz-baixo: rgba(255, 255, 255, 0.35);
+  --vg-luz-dentro: rgba(255, 255, 255, 0.45);
+  --vg-sombra: 0 8px 32px rgba(20, 20, 20, 0.12), 0 2px 6px rgba(20, 20, 20, 0.06);
+  --vg-texto: #161616;
+  --vg-texto-2: #4a4a48;
+  --vg-tinta: rgba(235, 186, 5, 0.82);
+}
+
+/* ===== Tema escuro =====
+   Vale quando a pessoa escolhe "escuro" no botão de tema... */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --fundo: #0b0b0b;
+  --superficie: #141414;
+  --superficie-2: #1b1b1b;
+  --superficie-3: #252525;
+  --texto: #e8e8e6;
+  --texto-2: #ababa8;
+  --texto-3: #767673;
+  --borda: #262626;
+  --borda-forte: #3a3a3a;
+
+  --botao: #e8e8e6;
+  --botao-texto: #111111;
+  --botao-hover: #cfcfcc;
+
+  --escuro: #070707;
+  --escuro-2: #101010;
+  --escuro-borda: #222222;
+
+  --sucesso: #63b685;
+  --sucesso-fundo: #13221a;
+  --perigo: #e06a5d;
+  --perigo-fundo: #2a1614;
+  --aviso: #d8a54a;
+  --aviso-fundo: #2a2113;
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --sombra-2: 0 2px 4px rgba(0, 0, 0, 0.45), 0 10px 24px rgba(0, 0, 0, 0.35);
+  --sombra-3: 0 4px 8px rgba(0, 0, 0, 0.5), 0 20px 44px rgba(0, 0, 0, 0.55);
+  --brilho: rgba(227, 181, 5, 0.4);
+  --vidro: rgba(22, 22, 22, 0.74);
+  --vidro-borda: rgba(255, 255, 255, 0.08);
+  --botao-gradiente: linear-gradient(180deg, #f7f7f5 0%, #d4d4d1 100%);
+  --vg-fundo: rgba(28, 28, 28, 0.5);
+  --vg-fundo-claro: rgba(28, 28, 28, 0.2);
+  --vg-preenchimento: rgba(255, 255, 255, 0.07);
+  --vg-preenchimento-forte: rgba(255, 255, 255, 0.12);
+  --vg-borda: rgba(255, 255, 255, 0.12);
+  --vg-luz-topo: rgba(255, 255, 255, 0.28);
+  --vg-luz-baixo: rgba(255, 255, 255, 0.06);
+  --vg-luz-dentro: rgba(255, 255, 255, 0.05);
+  --vg-sombra: 0 10px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --vg-texto: #f0f0ee;
+  --vg-texto-2: #b4b4b1;
+}
+
+/* ...ou quando está em "sistema" e o Windows/celular está no modo escuro.
+   (Os valores são os mesmos do bloco acima: mantenha os dois iguais.) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+
+    --fundo: #0b0b0b;
+    --superficie: #141414;
+    --superficie-2: #1b1b1b;
+    --superficie-3: #252525;
+    --texto: #e8e8e6;
+    --texto-2: #ababa8;
+    --texto-3: #767673;
+    --borda: #262626;
+    --borda-forte: #3a3a3a;
+
+    --botao: #e8e8e6;
+    --botao-texto: #111111;
+    --botao-hover: #cfcfcc;
+
+    --escuro: #070707;
+    --escuro-2: #101010;
+    --escuro-borda: #222222;
+
+    --sucesso: #63b685;
+    --sucesso-fundo: #13221a;
+    --perigo: #e06a5d;
+    --perigo-fundo: #2a1614;
+    --aviso: #d8a54a;
+    --aviso-fundo: #2a2113;
+    --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.25);
+    --sombra-2: 0 2px 4px rgba(0, 0, 0, 0.45), 0 10px 24px rgba(0, 0, 0, 0.35);
+    --sombra-3: 0 4px 8px rgba(0, 0, 0, 0.5), 0 20px 44px rgba(0, 0, 0, 0.55);
+    --brilho: rgba(227, 181, 5, 0.4);
+    --vidro: rgba(22, 22, 22, 0.74);
+    --vidro-borda: rgba(255, 255, 255, 0.08);
+    --botao-gradiente: linear-gradient(180deg, #f7f7f5 0%, #d4d4d1 100%);
+    --vg-fundo: rgba(28, 28, 28, 0.5);
+    --vg-fundo-claro: rgba(28, 28, 28, 0.2);
+    --vg-preenchimento: rgba(255, 255, 255, 0.07);
+    --vg-preenchimento-forte: rgba(255, 255, 255, 0.12);
+    --vg-borda: rgba(255, 255, 255, 0.12);
+    --vg-luz-topo: rgba(255, 255, 255, 0.28);
+    --vg-luz-baixo: rgba(255, 255, 255, 0.06);
+    --vg-luz-dentro: rgba(255, 255, 255, 0.05);
+    --vg-sombra: 0 10px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --vg-texto: #f0f0ee;
+    --vg-texto-2: #b4b4b1;
+  }
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ===== Botões ===== */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 999px; /* cápsula, como os controles do Liquid Glass */
+  padding: 11px 20px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.botao svg {
+  flex-shrink: 0;
+  font-size: 17px;
+}
+
+/* Botão principal: escuro no tema claro, claro no tema escuro. */
+.botao-destaque {
+  background: var(--botao-gradiente);
+  color: var(--botao-texto);
+  box-shadow: var(--sombra-1), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: filter 0.2s, transform 0.25s var(--mola-suave), box-shadow 0.25s;
+}
+
+.botao-destaque:hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: var(--sombra-2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.botao-destaque:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.botao-contorno {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--borda-forte);
+}
+
+.botao-contorno:hover:not(:disabled) {
+  background: var(--superficie-2);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--texto);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--borda-forte);
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link-vermelho {
+  color: var(--perigo);
+}
+
+.link-icone {
+  text-decoration: none;
+}
+
+.link-icone:hover {
+  text-decoration: underline;
+}
+
+/* Botão de tema (sistema / claro / escuro) */
+.botao-tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  color: inherit;
+}
+
+.botao-tema svg {
+  font-size: 15px;
+}
+
+/* ===== Alertas ===== */
+.alerta {
+  padding: 11px 14px;
+  border-radius: var(--raio);
+  margin-bottom: 16px;
+  font-size: 14px;
+  border: 1px solid var(--borda);
+  border-left-width: 3px;
+}
+
+.alerta-erro {
+  background: var(--perigo-fundo);
+  color: var(--perigo);
+  border-left-color: var(--perigo);
+}
+
+.alerta-info {
+  background: var(--superficie-2);
+  color: var(--texto-2);
+  border-left-color: var(--texto-3);
+}
+
+.alerta-sucesso {
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
+  border-left-color: var(--sucesso);
+}
+
+.aviso-central {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--texto-2);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+/* ===== Campos de formulário ===== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.campo label {
+  color: var(--texto-2);
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  padding: 10px 12px;
+  outline: none;
+  background: var(--superficie);
+  color: var(--texto);
+  /* Deixa o campo encolher junto com a coluna (sem vazar da tela). */
+  width: 100%;
+  min-width: 0;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  border-color: var(--texto-2);
+}
+
+.campo-dica {
+  font-size: 12px;
+  color: var(--texto-3);
+}
+
+.filtro-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.filtro-check input {
+  accent-color: var(--texto);
+}
+
+/* ===== Preço ===== */
+.preco {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--texto);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.preco-moeda {
+  margin-right: 4px;
+}
+
+.preco sup {
+  font-size: 0.5em;
+  margin-left: 2px;
+  vertical-align: top;
+  position: relative;
+  top: 0.15em;
+}
+
+.preco-grande {
+  font-size: 34px;
+}
+
+.preco-pequeno {
+  font-size: 14px;
+}
+
+.preco-riscado {
+  color: var(--texto-3);
+  text-decoration: line-through;
+}
+
+.preco-produto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preco-linha {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.desconto {
+  color: var(--sucesso);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== Imagem do produto ===== */
+.imagem-produto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff; /* fotos costumam ter fundo branco */
+  overflow: hidden;
+}
+
+.imagem-produto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.imagem-icone {
+  background: var(--superficie-2);
+  color: var(--texto-3);
+}
+
+/* ===== Paginação ===== */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.paginacao button {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  padding: 7px 12px;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.paginacao button:hover:not(:disabled) {
+  border-color: var(--borda-forte);
+}
+
+.paginacao button.pagina-atual {
+  background: var(--botao);
+  color: var(--botao-texto);
+  font-weight: 600;
+}
+
+.paginacao button:disabled {
+  color: var(--texto-3);
+}
+
+/* ===== Quem pediu "reduzir movimento" no sistema ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Texto só para leitores de tela (some da tela, mas é lido em voz alta) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Texto que surge letra por letra ===== */
+.tr-palavra {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.tr-letra {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para acentos e "ç" não serem cortados */
+  padding: 0.12em 0 0.14em;
+  margin: -0.12em 0 -0.14em;
+}
+
+.tr-letra > span {
+  display: inline-block;
+}
+
+.tr-preparado .tr-letra > span {
+  transform: translateY(115%);
+}
+
+.tr-preparado.visivel .tr-letra > span {
+  transform: none;
+  transition: transform 0.9s var(--mola-suave);
+  transition-delay: calc(var(--i) * 24ms);
+}
+
+/* ===== Botões magnéticos ===== */
+[data-magnetico] {
+  /* volta para o lugar com mola quando o mouse se afasta */
+  transition: translate 0.7s var(--mola);
+}
+
+[data-magnetico].magnetizado {
+  transition: translate 0.18s ease-out;
+}
+
+/* ===== Cursor personalizado (só com mouse) ===== */
+.cursor-ponto,
+.cursor-anel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  /* "difference" inverte as cores: aparece no claro e no escuro */
+  mix-blend-mode: difference;
+}
+
+.cursor-visivel .cursor-ponto,
+.cursor-visivel .cursor-anel {
+  opacity: 1;
+}
+
+.cursor-ponto {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cursor-anel {
+  width: 0;
+  height: 0;
+}
+
+/* O círculo de verdade fica num ::before, centralizado no mouse */
+.cursor-anel::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  transition:
+    transform 0.45s var(--mola),
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.cursor-anel[data-modo="link"]::before {
+  transform: scale(1.5);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cursor-anel[data-modo="texto"]::before {
+  transform: scale(0.5);
+}
+
+.cursor-anel[data-modo="rotulo"] {
+  mix-blend-mode: normal;
+}
+
+.cursor-anel[data-modo="rotulo"]::before {
+  transform: scale(2.3);
+  background: var(--destaque);
+  border-color: var(--destaque);
+}
+
+.cursor-anel.apertado::before {
+  transform: scale(0.8);
+}
+
+.cursor-anel span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--destaque-texto);
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.45s var(--mola);
+}
+
+.cursor-anel[data-modo="rotulo"] span {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (pointer: coarse) {
+  .cursor-ponto,
+  .cursor-anel {
+    display: none;
+  }
+}
+
+/* ===================================================================
+   Liquid Glass (inspirado no material da Apple)
+   Use a classe "vidro-liquido" só em controles e navegação que
+   flutuam sobre o conteúdo. Nunca nos cards de produto (conteúdo),
+   e nunca vidro dentro de vidro.
+   O elemento precisa ter position (relative, fixed, absolute...).
+   =================================================================== */
+.vidro-liquido {
+  isolation: isolate;
+  background: var(--vg-fundo);
+  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+  border: 1px solid var(--vg-borda);
+  box-shadow:
+    var(--vg-sombra),
+    inset 0 1px 0 var(--vg-luz-topo),
+    inset 0 -1px 0 var(--vg-luz-baixo),
+    inset 0 0 20px var(--vg-luz-dentro);
+  color: var(--vg-texto);
+}
+
+/* Chromium: além do desfoque, o fundo é entortado (refração). */
+.lente-ok .vidro-liquido {
+  -webkit-backdrop-filter: url(#lente-liquida) blur(10px) saturate(185%) brightness(1.04);
+  backdrop-filter: url(#lente-liquida) blur(10px) saturate(185%) brightness(1.04);
+}
+
+/* Borda espelhada: mais forte no canto de cima (de onde "vem a luz"). */
+.vidro-liquido::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  /* Só a "moldura" de 1px aparece: o meio é recortado. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Reflexo que segue o mouse (o JavaScript move --luz-x e --luz-y). */
+.vidro-liquido::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--luz-x, 20%) var(--luz-y, -40%),
+    rgba(255, 255, 255, 0.22),
+    transparent 65%
+  );
+  opacity: var(--luz-forca, 0.5);
+  transition: opacity 0.4s;
+}
+
+/* Variante "clara": mais transparente (para cima de fotos/banners). */
+.vidro-claro {
+  background: var(--vg-fundo-claro);
+}
+
+/* Variante "tinta": vidro colorido, só para a ação principal. */
+.vidro-tinta {
+  background: var(--vg-tinta);
+  color: var(--destaque-texto);
+  border-color: rgba(255, 240, 180, 0.55);
+}
+
+/* Acessibilidade: quem pediu "reduzir transparência" no sistema
+   recebe um fundo sólido; "aumentar contraste" ganha borda forte. */
+@media (prefers-reduced-transparency: reduce) {
+  .vidro-liquido,
+  .lente-ok .vidro-liquido {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--superficie);
+  }
+
+  .vidro-tinta {
+    background: var(--destaque);
+  }
+
+  .vidro-liquido::after {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .vidro-liquido {
+    border-color: var(--texto);
+    background: var(--superficie);
+  }
+}
+
+/* ===== Contorno de foco (quem navega com o Tab vê onde está) =====
+   :focus-visible só aparece no teclado, não no clique do mouse. */
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible,
+.campo select:focus-visible,
+.busca input:focus-visible {
+  outline: none; /* esses já mudam a borda ao focar */
+}
+
+.busca:focus-within {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* ===== Campos com erro ===== */
+.campo input[aria-invalid="true"] {
+  border-color: var(--perigo);
+}
+
+.campo-erro {
+  font-size: 12px;
+  color: var(--perigo);
+}
+
+.botao-pequeno {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+/* ===== Animações desligadas (botão no rodapé da loja) ===== */
+.sem-animacoes *,
+.sem-animacoes *::before,
+.sem-animacoes *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ===== Produtos em 3D ===== */
+
+/* "Foto 3D" do produto: fundo de estúdio clarinho */
+.imagem-3d {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 38%, #ffffff 0%, #f1f1ef 62%, #e6e6e3 100%);
+}
+
+.imagem-3d img {
+  transition: opacity 0.2s ease;
+}
+
+.imagem-3d img.escondida {
+  opacity: 0;
+}
+
+.carregando-3d {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #b9b9b4;
+  animation: pulsar-3d 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulsar-3d {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+/* Giro no hover: uma tira com 24 quadros, trocados em passos */
+.giro-3d {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+  background-size: calc(100% * var(--quadros)) 100%;
+  animation: girar-sprite 1.9s steps(var(--quadros), jump-none) infinite;
+  pointer-events: none;
+}
+
+@keyframes girar-sprite {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+/* Visualizador 3D (página do produto) */
+.visor-3d {
+  position: relative;
+  height: 380px;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.95), transparent 70%),
+    linear-gradient(180deg, #f7f7f5 0%, #e9e9e5 100%);
+  user-select: none;
+}
+
+.visor-3d canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.visor-3d canvas:active {
+  cursor: grabbing;
+}
+
+.visor-3d canvas:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--destaque);
+}
+
+.visor-3d-chao {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 55%;
+  height: 12%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent);
+  pointer-events: none;
+}
+
+.visor-3d-aviso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #77776f;
+  font-size: 0.9rem;
+}
+
+.visor-3d-controles {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.visor-3d-controles button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s var(--mola), background 0.2s ease;
+}
+
+.visor-3d-controles button:hover {
+  transform: scale(1.1);
+  background: #fff;
+}
+
+.visor-3d-dica {
+  white-space: nowrap;
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.72);
+  color: #fff;
+  font-size: 0.75rem;
+  pointer-events: none;
+  animation: sumir-dica 0.6s ease 5s forwards;
+}
+
+@keyframes sumir-dica {
+  to { opacity: 0; }
+}
+
+.visor-3d-compacto {
+  height: 240px;
+}
+
+.detalhe-alternar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.72);
+}
+
+.detalhe-alternar button {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.detalhe-alternar button[aria-pressed="true"] {
+  background: #fff;
+  color: #141414;
+}
+
+@media (max-width: 640px) {
+  .visor-3d {
+    height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giro-3d,
+  .carregando-3d {
+    animation: none;
+  }
+}

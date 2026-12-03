@@ -1,0 +1,10 @@
+{
+  "name": "mercado-negro",
+  "private": true,
+  "description": "Atalhos para rodar da pasta principal. O projeto React fica em frontend/.",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "postinstall": "npm --prefix frontend install",
+    "build": "npm --prefix frontend run build"
+  }
+}

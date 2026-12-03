@@ -1,0 +1,578 @@
+/* Estilos só do painel do administrador.
+   As cores vêm das variáveis do base.css (tema claro/escuro). */
+
+.admin {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ===== Menu lateral (sempre escuro) ===== */
+.admin-menu {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--escuro);
+  border-right: 1px solid var(--escuro-borda);
+  color: var(--escuro-texto);
+  padding: 18px 12px;
+}
+
+.admin-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 0 6px 18px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--escuro-borda);
+}
+
+.admin-marca-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--raio);
+  background: var(--destaque);
+  color: var(--destaque-texto);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.admin-marca small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--escuro-texto-2);
+}
+
+.admin-marca-escura {
+  color: var(--texto);
+  border-bottom-color: var(--borda);
+}
+
+.admin-marca-escura small {
+  color: var(--texto-3);
+}
+
+.admin-menu nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-menu nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  border-radius: var(--raio);
+  padding: 10px 10px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--escuro-texto-2);
+}
+
+.admin-menu nav button svg {
+  font-size: 17px;
+}
+
+.admin-menu nav button:hover {
+  color: var(--escuro-texto);
+  background: var(--escuro-2);
+}
+
+.admin-menu nav button.ativo {
+  background: var(--escuro-2);
+  color: var(--escuro-texto);
+  box-shadow: inset 2px 0 0 var(--destaque);
+}
+
+.admin-menu-rodape {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 6px 0;
+  border-top: 1px solid var(--escuro-borda);
+  font-size: 13px;
+  color: var(--escuro-texto-2);
+}
+
+.admin-menu-rodape a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--escuro-texto-2);
+  text-decoration: none;
+}
+
+.admin-menu-rodape a:hover,
+.admin-menu-rodape .botao-tema:hover {
+  color: var(--escuro-texto);
+}
+
+.admin-menu-rodape > button:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: none;
+  border: 1px solid var(--escuro-borda);
+  border-radius: var(--raio);
+  padding: 7px 12px;
+  color: var(--escuro-texto);
+}
+
+.admin-menu-rodape > button:last-child:hover {
+  border-color: #555;
+}
+
+/* ===== Conteúdo ===== */
+.admin-conteudo {
+  padding: 28px 32px 48px;
+  min-width: 0;
+}
+
+.admin-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.admin-titulo h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.admin-subtitulo {
+  color: var(--texto-3);
+  font-size: 14px;
+}
+
+.painel {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.painel h2 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.painel h2:not(:first-child) {
+  margin-top: 28px;
+}
+
+/* ===== Resumo ===== */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.resumo-cartao {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+}
+
+.resumo-cartao div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resumo-cartao span {
+  font-size: 13px;
+  color: var(--texto-3);
+}
+
+.resumo-cartao strong {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.resumo-icone {
+  font-size: 18px;
+  color: var(--texto-3);
+  flex-shrink: 0;
+}
+
+/* Só pinta o número quando é um alerta. */
+.resumo-laranja strong {
+  color: var(--aviso);
+}
+
+.resumo-vermelho strong {
+  color: var(--perigo);
+}
+
+/* ===== Filtros e tabela ===== */
+.barra-filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tabela-container {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela th,
+.tabela td {
+  padding: 11px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  vertical-align: middle;
+}
+
+.tabela th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-3);
+}
+
+.tabela tbody tr:hover td {
+  background: var(--superficie-2);
+}
+
+.tabela small {
+  display: block;
+  color: var(--texto-3);
+}
+
+.tabela-produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tabela-produto strong {
+  font-weight: 500;
+}
+
+.tabela-riscado {
+  text-decoration: line-through;
+}
+
+.tabela-acoes {
+  white-space: nowrap;
+}
+
+.tabela-acoes .link + .link {
+  margin-left: 14px;
+}
+
+.tabela-vazia {
+  text-align: center;
+  color: var(--texto-3);
+  padding: 32px !important;
+}
+
+.miniatura {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 1px solid var(--borda);
+}
+
+.pilula {
+  display: inline-block;
+  min-width: 34px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  background: var(--superficie-2);
+  color: var(--texto-2);
+  border: 1px solid var(--borda);
+}
+
+.pilula-laranja {
+  color: var(--aviso);
+  background: var(--aviso-fundo);
+  border-color: transparent;
+}
+
+.pilula-vermelha {
+  color: var(--perigo);
+  background: var(--perigo-fundo);
+  border-color: transparent;
+}
+
+.pilula-cinza {
+  color: var(--texto-3);
+}
+
+.linha-detalhe td,
+.tabela tbody tr.linha-detalhe:hover td {
+  background: var(--superficie-2);
+}
+
+.itens-pedido {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.itens-pedido li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 4px;
+  color: var(--texto-2);
+}
+
+.itens-pedido small {
+  display: inline;
+}
+
+.itens-pedido-frete {
+  border-top: 1px dashed var(--borda);
+  margin-top: 4px;
+  padding-top: 8px !important;
+}
+
+/* ===== Formulário de produto ===== */
+.formulario-produto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.formulario-produto .painel {
+  margin-bottom: 0;
+}
+
+.grade-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.grade-tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.painel-imagem {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.painel-imagem .link {
+  align-self: center;
+}
+
+.painel-imagem .campo-dica {
+  text-align: center;
+}
+
+.previa-imagem {
+  height: 240px;
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--raio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--superficie-2);
+}
+
+.previa-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.previa-vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--texto-3);
+  font-size: 13px;
+  padding: 0 20px;
+}
+
+.previa-vazia svg {
+  margin-bottom: 8px;
+}
+
+.formulario-acoes {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+}
+
+/* ===== Login do painel ===== */
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--fundo);
+}
+
+.admin-login-cartao {
+  width: 100%;
+  max-width: 380px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 28px;
+}
+
+.admin-login-cartao form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-login-voltar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--texto-2);
+  text-decoration: none;
+}
+
+.admin-login-voltar:hover {
+  color: var(--texto);
+}
+
+/* ===== Telas pequenas ===== */
+@media (max-width: 1100px) {
+  .resumo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .formulario-produto {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .admin {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-menu {
+    position: static;
+    height: auto;
+  }
+
+  .admin-menu nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .admin-menu-rodape {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .admin-conteudo {
+    padding: 20px 16px 40px;
+  }
+
+  .resumo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .barra-filtros,
+  .grade-campos,
+  .grade-tres {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Vendas: seletor de status ===== */
+.seletor-status {
+  border: 1px solid var(--borda-forte);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 13px;
+}
+
+.seletor-status.status-entregue {
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.seletor-status.status-cancelado {
+  border-color: var(--perigo);
+  color: var(--perigo);
+}
+
+.seletor-status.status-saiu,
+.seletor-status.status-separando {
+  border-color: var(--aviso);
+  color: var(--aviso);
+}
+
+/* ===== Modelo 3D no formulário ===== */
+.titulo-3d {
+  margin-top: 18px;
+}
+
+.previa-3d {
+  min-height: 240px;
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--raio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.previa-3d .visor-3d {
+  width: 100%;
+  border-radius: 0;
+}

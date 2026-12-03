@@ -1,0 +1,52 @@
+{
+  // Atalho: Ctrl+Shift+B roda o "npm run dev" (Django + React juntos).
+  // Outras tarefas: Terminal > Executar Tarefa...
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Mercado Negro: npm run dev",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "group": { "kind": "build", "isDefault": true },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Mercado Negro: npm install",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Mercado Negro: so o Django (sem npm)",
+      "type": "shell",
+      "command": "python rodar.py",
+      "windows": {
+        "command": "python rodar.py",
+        "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Mercado Negro: testes do Django",
+      "type": "shell",
+      "command": "python manage.py test",
+      "windows": {
+        "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Mercado Negro: criar administrador",
+      "type": "shell",
+      "command": "python manage.py createsuperuser",
+      "windows": {
+        "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+      },
+      "problemMatcher": []
+    }
+  ]
+}
